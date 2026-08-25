@@ -19,7 +19,7 @@
 volatile uint32_t ms_ticks = 0;
 
 //Обработчик прерывания SysTick(вызывается каждую 1 мс автоматически)
-void SysTick_Handler(void) { ms_tick++; }
+void SysTick_Handler(void) { ms_ticks++; }
 
 //Функция обработки задержки в миллисекундах
 void delay_ms(uint32_t ms) {
@@ -27,7 +27,7 @@ void delay_ms(uint32_t ms) {
 	while ((ms_ticks - start) < ms) {
 		__asm__("nop"); // Ждём на месте пока прерывание не обновит счётчик
 	}
-
+}
 void main(void){
 	// 1. Настройка SysTick на прерывания каждые 1 мс при частоте HSI = 16 МГц
 	// 16 000 000 Гц / 1000 прерываний в сек = 16 000 тактов на одну миллисекунду
@@ -50,4 +50,4 @@ void main(void){
 		delay_ms(3000);
 		}
 	}
-}
+
